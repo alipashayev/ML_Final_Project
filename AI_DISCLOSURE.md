@@ -4,9 +4,9 @@
 
 **What the AI did:**
 - helped plan the experiment design;
-- wrote and debugged the Python code;
+- helped to write and debug the Python code;
 - ran the experiments;
-- drafted the text of the report and this README.
+- drafted the text of the report.
 
 **What the team did:**
 - Defined the problem, the dataset, the models and the success criteria in the proposal and the midterm report, both written before this phase.
