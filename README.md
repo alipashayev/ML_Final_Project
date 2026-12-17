@@ -74,7 +74,7 @@ make -C report check    # verify that every number in the report matches the res
 ## Deliverables
 
 - Report: [report/report.pdf](report/report.pdf)
-- Slides: [slides/slides.pdf](slides/slides.pdf) (added after the presentation); numbers for the talk: [slides/key_numbers.md](slides/key_numbers.md)
+- Slides: [slides/slides.pdf](slides/slides.pdf); numbers for the talk: [slides/key_numbers.md](slides/key_numbers.md)
 - C version of the final model: [results/final_model_tree.c](results/final_model_tree.c)
 
 ## Recorded presentation
