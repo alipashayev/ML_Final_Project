@@ -1,0 +1,4 @@
+implementation,median_us,p99_us,identical_test_rows,n_test_rows,ns_per_prediction,ns_min_run,ns_max_run,compiler,speedup_vs_sklearn
+scikit-learn predict() (1 row),59.9845,65.4758,2200,2200,,,,,1
+generated Python if-else,0.104,0.17,2200,2200,,,,,576.774
+"generated C, gcc -O2 (hot loop)",0.0011829,,2200,2200,1.1829,1.1405,1.8214,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0,50709.7

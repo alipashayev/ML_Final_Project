@@ -1,0 +1,5 @@
+,pred Normal,pred Motor,pred Inverter,pred Battery
+true Normal,1,0,0,0
+true Motor,0,1,0,0
+true Inverter,0,0,1,0
+true Battery,0,0,0.035,0.965

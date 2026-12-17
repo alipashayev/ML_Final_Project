@@ -1,0 +1,41 @@
+model,class,precision,recall,f1,support
+Dummy (most frequent),Normal,0.454545,1,0.625,1000
+Dummy (most frequent),Motor,0,0,0,400
+Dummy (most frequent),Inverter,0,0,0,400
+Dummy (most frequent),Battery,0,0,0,400
+LogisticRegression,Normal,0.997,0.997,0.997,1000
+LogisticRegression,Motor,1,1,1,400
+LogisticRegression,Inverter,0.954545,0.945,0.949749,400
+LogisticRegression,Battery,0.94802,0.9575,0.952736,400
+DecisionTree,Normal,1,1,1,1000
+DecisionTree,Motor,1,1,1,400
+DecisionTree,Inverter,0.968059,0.985,0.976456,400
+DecisionTree,Battery,0.984733,0.9675,0.97604,400
+RandomForest,Normal,1,1,1,1000
+RandomForest,Motor,1,1,1,400
+RandomForest,Inverter,0.966184,1,0.982801,400
+RandomForest,Battery,1,0.965,0.982188,400
+XGBoost,Normal,1,1,1,1000
+XGBoost,Motor,1,1,1,400
+XGBoost,Inverter,0.970588,0.99,0.980198,400
+XGBoost,Battery,0.989796,0.97,0.979798,400
+LightGBM,Normal,1,1,1,1000
+LightGBM,Motor,1,1,1,400
+LightGBM,Inverter,0.970732,0.995,0.982716,400
+LightGBM,Battery,0.994872,0.97,0.982278,400
+HistGradientBoosting,Normal,1,1,1,1000
+HistGradientBoosting,Motor,1,1,1,400
+HistGradientBoosting,Inverter,0.970732,0.995,0.982716,400
+HistGradientBoosting,Battery,0.994872,0.97,0.982278,400
+SVC (RBF),Normal,0.997009,1,0.998502,1000
+SVC (RBF),Motor,1,1,1,400
+SVC (RBF),Inverter,0.958025,0.97,0.963975,400
+SVC (RBF),Battery,0.969388,0.95,0.959596,400
+"MLP (64,32)",Normal,0.999001,1,0.9995,1000
+"MLP (64,32)",Motor,1,1,1,400
+"MLP (64,32)",Inverter,0.964557,0.9525,0.958491,400
+"MLP (64,32)",Battery,0.95297,0.9625,0.957711,400
+KNN (k=5),Normal,0.987026,0.989,0.988012,1000
+KNN (k=5),Motor,0.997494,0.995,0.996245,400
+KNN (k=5),Inverter,0.919048,0.965,0.941463,400
+KNN (k=5),Battery,0.976253,0.925,0.949936,400

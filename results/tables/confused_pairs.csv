@@ -1,0 +1,9 @@
+model,true,pred,count
+DecisionTree (tuned),Battery,Inverter,14
+DecisionTree,Battery,Inverter,13
+DecisionTree,Inverter,Battery,6
+LogisticRegression,Inverter,Battery,21
+LogisticRegression,Battery,Inverter,15
+LogisticRegression,Normal,Inverter,3
+LogisticRegression,Battery,Normal,2
+LogisticRegression,Inverter,Normal,1

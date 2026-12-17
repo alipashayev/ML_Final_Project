@@ -1,0 +1,4 @@
+model,best_params,search_cv_f1,search_cv_f1_std,repcv_f1_mean,repcv_f1_std,default_repcv_f1_mean,repcv_fault_recall_mean
+DecisionTree,"{""max_depth"": 7, ""min_samples_leaf"": 2}",0.994218,0.00224323,0.994337,0.00222773,0.99064,0.999931
+RandomForest,"{""max_depth"": 8, ""max_features"": 0.75, ""min_samples_leaf"": 2, ""n_estimators"": 500}",0.994687,0.00200178,0.994546,0.00215731,0.99416,0.999931
+XGBoost,"{""colsample_bytree"": 0.9648488261712865, ""learning_rate"": 0.156203869845265, ""max_depth"": 2, ""n_estimators"": 52, ""subsample"": 0.6873761748867334}",0.994309,0.00212482,0.994033,0.00210372,0.992368,0.999653

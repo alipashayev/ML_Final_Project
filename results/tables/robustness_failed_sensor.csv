@@ -1,0 +1,31 @@
+model,failed_sensor,f1_clean,f1_failed,f1_drop,fault_recall_failed,false_alarm_failed
+LogisticRegression,Voltage (V),0.974871,0.830627,0.144245,0.875833,0.172
+LogisticRegression,Current (A),0.974871,0.926766,0.0481055,0.986667,0
+LogisticRegression,Motor Speed (RPM),0.974871,0.974243,0.000628649,0.9975,0.003
+LogisticRegression,Temperature (°C),0.974871,0.871738,0.103133,0.984167,0.003
+LogisticRegression,Vibration (g),0.974871,0.686023,0.288848,0.665833,0.003
+DecisionTree,Voltage (V),0.988124,0.0769231,0.911201,1,1
+DecisionTree,Current (A),0.988124,0.666667,0.321457,1,0
+DecisionTree,Motor Speed (RPM),0.988124,0.988123,5.93871e-07,1,0
+DecisionTree,Temperature (°C),0.988124,0.967995,0.0201292,1,0
+DecisionTree,Vibration (g),0.988124,0.698332,0.289792,0.666667,0
+DecisionTree (tuned) [final],Voltage (V),0.991247,0.0769231,0.914324,1,1
+DecisionTree (tuned) [final],Current (A),0.991247,0.666667,0.324581,1,0
+DecisionTree (tuned) [final],Motor Speed (RPM),0.991247,0.990622,0.000625617,1,0
+DecisionTree (tuned) [final],Temperature (°C),0.991247,0.967995,0.0232524,1,0
+DecisionTree (tuned) [final],Vibration (g),0.991247,0.699581,0.291667,0.666667,0
+RandomForest (tuned),Voltage (V),0.991247,0.0769231,0.914324,1,1
+RandomForest (tuned),Current (A),0.991247,0.666667,0.324581,1,0
+RandomForest (tuned),Motor Speed (RPM),0.991247,0.990622,0.000625617,1,0
+RandomForest (tuned),Temperature (°C),0.991247,0.967995,0.0232524,1,0
+RandomForest (tuned),Vibration (g),0.991247,0.699581,0.291667,0.666667,0
+XGBoost (tuned),Voltage (V),0.990623,0.734749,0.255874,1,0.565
+XGBoost (tuned),Current (A),0.990623,0.949495,0.0411276,1,0
+XGBoost (tuned),Motor Speed (RPM),0.990623,0.989997,0.000625587,1,0
+XGBoost (tuned),Temperature (°C),0.990623,0.837809,0.152813,0.9975,0
+XGBoost (tuned),Vibration (g),0.990623,0.695826,0.294797,0.666667,0
+"Compact best: XGB[T=10,d=4]",Voltage (V),0.990623,0.434793,0.555829,0.730833,0.797
+"Compact best: XGB[T=10,d=4]",Current (A),0.990623,0.935197,0.055426,1,0
+"Compact best: XGB[T=10,d=4]",Motor Speed (RPM),0.990623,0.989997,0.000625587,1,0
+"Compact best: XGB[T=10,d=4]",Temperature (°C),0.990623,0.696193,0.29443,0.865,0
+"Compact best: XGB[T=10,d=4]",Vibration (g),0.990623,0.698329,0.292293,0.666667,0

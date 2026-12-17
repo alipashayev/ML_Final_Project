@@ -1,0 +1,25 @@
+|--- Voltage <= 0.750
+|   |--- Temperature <= 0.571
+|   |   |--- Voltage <= 0.499
+|   |   |   |--- class: Battery
+|   |   |--- Voltage >  0.499
+|   |   |   |--- Current <= 0.333
+|   |   |   |   |--- Motor speed <= 0.744
+|   |   |   |   |   |--- Voltage <= 0.707
+|   |   |   |   |   |   |--- Temperature <= 0.542
+|   |   |   |   |   |   |   |--- class: Inverter
+|   |   |   |   |   |   |--- Temperature >  0.542
+|   |   |   |   |   |   |   |--- class: Inverter
+|   |   |   |   |   |--- Voltage >  0.707
+|   |   |   |   |   |   |--- class: Battery
+|   |   |   |   |--- Motor speed >  0.744
+|   |   |   |   |   |--- class: Battery
+|   |   |   |--- Current >  0.333
+|   |   |   |   |--- class: Battery
+|   |--- Temperature >  0.571
+|   |   |--- class: Battery
+|--- Voltage >  0.750
+|   |--- Vibration <= 0.409
+|   |   |--- class: Normal
+|   |--- Vibration >  0.409
+|   |   |--- class: Motor

@@ -1,0 +1,211 @@
+model,fraction,n_train,seed,f1,fault_recall
+LogisticRegression,0.01,88,0,0.942122,0.97
+LogisticRegression,0.01,88,1,0.94956,0.9775
+LogisticRegression,0.01,88,2,0.932954,0.953333
+LogisticRegression,0.01,88,3,0.938465,0.953333
+LogisticRegression,0.01,88,4,0.945894,0.961667
+LogisticRegression,0.02,176,0,0.951333,0.9725
+LogisticRegression,0.02,176,1,0.9551,0.983333
+LogisticRegression,0.02,176,2,0.955436,0.976667
+LogisticRegression,0.02,176,3,0.948579,0.9725
+LogisticRegression,0.02,176,4,0.94924,0.975833
+LogisticRegression,0.05,440,0,0.960883,0.985833
+LogisticRegression,0.05,440,1,0.965013,0.985
+LogisticRegression,0.05,440,2,0.958781,0.985
+LogisticRegression,0.05,440,3,0.960778,0.981667
+LogisticRegression,0.05,440,4,0.952641,0.984167
+LogisticRegression,0.1,880,0,0.969471,0.991667
+LogisticRegression,0.1,880,1,0.967528,0.99
+LogisticRegression,0.1,880,2,0.964717,0.988333
+LogisticRegression,0.1,880,3,0.962947,0.988333
+LogisticRegression,0.1,880,4,0.964328,0.989167
+LogisticRegression,0.25,2200,0,0.971842,0.995
+LogisticRegression,0.25,2200,1,0.971232,0.995
+LogisticRegression,0.25,2200,2,0.969555,0.994167
+LogisticRegression,0.25,2200,3,0.970129,0.994167
+LogisticRegression,0.25,2200,4,0.969787,0.995833
+LogisticRegression,0.5,4400,0,0.971896,0.996667
+LogisticRegression,0.5,4400,1,0.972962,0.9975
+LogisticRegression,0.5,4400,2,0.971298,0.9975
+LogisticRegression,0.5,4400,3,0.972138,0.9975
+LogisticRegression,0.5,4400,4,0.972346,0.9975
+LogisticRegression,1,8800,0,0.974871,0.9975
+LogisticRegression,1,8800,1,0.974871,0.9975
+LogisticRegression,1,8800,2,0.974871,0.9975
+LogisticRegression,1,8800,3,0.974871,0.9975
+LogisticRegression,1,8800,4,0.974871,0.9975
+DecisionTree,0.01,88,0,0.879301,0.9875
+DecisionTree,0.01,88,1,0.977969,0.994167
+DecisionTree,0.01,88,2,0.932138,0.991667
+DecisionTree,0.01,88,3,0.949019,0.991667
+DecisionTree,0.01,88,4,0.955356,0.995
+DecisionTree,0.02,176,0,0.956031,0.991667
+DecisionTree,0.02,176,1,0.974859,0.9975
+DecisionTree,0.02,176,2,0.979869,0.994167
+DecisionTree,0.02,176,3,0.949075,0.995
+DecisionTree,0.02,176,4,0.967034,1
+DecisionTree,0.05,440,0,0.983748,1
+DecisionTree,0.05,440,1,0.974245,0.9975
+DecisionTree,0.05,440,2,0.984986,1
+DecisionTree,0.05,440,3,0.961006,0.995
+DecisionTree,0.05,440,4,0.968717,1
+DecisionTree,0.1,880,0,0.98125,1
+DecisionTree,0.1,880,1,0.978635,0.9975
+DecisionTree,0.1,880,2,0.985624,1
+DecisionTree,0.1,880,3,0.974163,0.995
+DecisionTree,0.1,880,4,0.97625,1
+DecisionTree,0.25,2200,0,0.983125,1
+DecisionTree,0.25,2200,1,0.98125,1
+DecisionTree,0.25,2200,2,0.9825,1
+DecisionTree,0.25,2200,3,0.986874,1
+DecisionTree,0.25,2200,4,0.988125,1
+DecisionTree,0.5,4400,0,0.9875,1
+DecisionTree,0.5,4400,1,0.9875,1
+DecisionTree,0.5,4400,2,0.98625,1
+DecisionTree,0.5,4400,3,0.985625,1
+DecisionTree,0.5,4400,4,0.98625,1
+DecisionTree,1,8800,0,0.988124,1
+DecisionTree,1,8800,1,0.986874,1
+DecisionTree,1,8800,2,0.98625,1
+DecisionTree,1,8800,3,0.987499,1
+DecisionTree,1,8800,4,0.987499,1
+DecisionTree (tuned) [final],0.01,88,0,0.877904,0.9875
+DecisionTree (tuned) [final],0.01,88,1,0.977969,0.994167
+DecisionTree (tuned) [final],0.01,88,2,0.932138,0.991667
+DecisionTree (tuned) [final],0.01,88,3,0.949019,0.991667
+DecisionTree (tuned) [final],0.01,88,4,0.94718,0.995
+DecisionTree (tuned) [final],0.02,176,0,0.954157,0.991667
+DecisionTree (tuned) [final],0.02,176,1,0.978597,0.9975
+DecisionTree (tuned) [final],0.02,176,2,0.969709,0.994167
+DecisionTree (tuned) [final],0.02,176,3,0.952118,0.995
+DecisionTree (tuned) [final],0.02,176,4,0.967034,1
+DecisionTree (tuned) [final],0.05,440,0,0.981246,1
+DecisionTree (tuned) [final],0.05,440,1,0.9742,0.9975
+DecisionTree (tuned) [final],0.05,440,2,0.983733,1
+DecisionTree (tuned) [final],0.05,440,3,0.959121,0.995
+DecisionTree (tuned) [final],0.05,440,4,0.968734,1
+DecisionTree (tuned) [final],0.1,880,0,0.983748,1
+DecisionTree (tuned) [final],0.1,880,1,0.977365,0.9975
+DecisionTree (tuned) [final],0.1,880,2,0.989997,1
+DecisionTree (tuned) [final],0.1,880,3,0.976038,0.995
+DecisionTree (tuned) [final],0.1,880,4,0.980624,1
+DecisionTree (tuned) [final],0.25,2200,0,0.985623,1
+DecisionTree (tuned) [final],0.25,2200,1,0.983121,1
+DecisionTree (tuned) [final],0.25,2200,2,0.990622,1
+DecisionTree (tuned) [final],0.25,2200,3,0.991247,1
+DecisionTree (tuned) [final],0.25,2200,4,0.989996,1
+DecisionTree (tuned) [final],0.5,4400,0,0.990623,1
+DecisionTree (tuned) [final],0.5,4400,1,0.991247,1
+DecisionTree (tuned) [final],0.5,4400,2,0.991247,1
+DecisionTree (tuned) [final],0.5,4400,3,0.991247,1
+DecisionTree (tuned) [final],0.5,4400,4,0.991247,1
+DecisionTree (tuned) [final],1,8800,0,0.991247,1
+DecisionTree (tuned) [final],1,8800,1,0.991247,1
+DecisionTree (tuned) [final],1,8800,2,0.991247,1
+DecisionTree (tuned) [final],1,8800,3,0.991247,1
+DecisionTree (tuned) [final],1,8800,4,0.991247,1
+RandomForest (tuned),0.01,88,0,0.942987,0.9875
+RandomForest (tuned),0.01,88,1,0.958984,0.9925
+RandomForest (tuned),0.01,88,2,0.936566,0.990833
+RandomForest (tuned),0.01,88,3,0.959825,0.991667
+RandomForest (tuned),0.01,88,4,0.964104,0.995
+RandomForest (tuned),0.02,176,0,0.971762,0.991667
+RandomForest (tuned),0.02,176,1,0.971061,0.9975
+RandomForest (tuned),0.02,176,2,0.977335,0.994167
+RandomForest (tuned),0.02,176,3,0.967285,0.995
+RandomForest (tuned),0.02,176,4,0.968284,1
+RandomForest (tuned),0.05,440,0,0.983748,1
+RandomForest (tuned),0.05,440,1,0.983013,0.9975
+RandomForest (tuned),0.05,440,2,0.98937,1
+RandomForest (tuned),0.05,440,3,0.971679,0.995
+RandomForest (tuned),0.05,440,4,0.978741,1
+RandomForest (tuned),0.1,880,0,0.984998,1
+RandomForest (tuned),0.1,880,1,0.986768,0.9975
+RandomForest (tuned),0.1,880,2,0.990622,1
+RandomForest (tuned),0.1,880,3,0.981057,0.995
+RandomForest (tuned),0.1,880,4,0.9825,1
+RandomForest (tuned),0.25,2200,0,0.987499,1
+RandomForest (tuned),0.25,2200,1,0.989997,1
+RandomForest (tuned),0.25,2200,2,0.989997,1
+RandomForest (tuned),0.25,2200,3,0.991247,1
+RandomForest (tuned),0.25,2200,4,0.991247,1
+RandomForest (tuned),0.5,4400,0,0.991247,1
+RandomForest (tuned),0.5,4400,1,0.991247,1
+RandomForest (tuned),0.5,4400,2,0.991247,1
+RandomForest (tuned),0.5,4400,3,0.991247,1
+RandomForest (tuned),0.5,4400,4,0.991247,1
+RandomForest (tuned),1,8800,0,0.991247,1
+RandomForest (tuned),1,8800,1,0.991247,1
+RandomForest (tuned),1,8800,2,0.991247,1
+RandomForest (tuned),1,8800,3,0.991247,1
+RandomForest (tuned),1,8800,4,0.991247,1
+XGBoost (tuned),0.01,88,0,0.964943,0.991667
+XGBoost (tuned),0.01,88,1,0.931856,0.955833
+XGBoost (tuned),0.01,88,2,0.932555,0.970833
+XGBoost (tuned),0.01,88,3,0.948043,0.9875
+XGBoost (tuned),0.01,88,4,0.954444,0.9875
+XGBoost (tuned),0.02,176,0,0.976799,0.998333
+XGBoost (tuned),0.02,176,1,0.964143,0.999167
+XGBoost (tuned),0.02,176,2,0.975226,0.996667
+XGBoost (tuned),0.02,176,3,0.960258,0.988333
+XGBoost (tuned),0.02,176,4,0.968694,1
+XGBoost (tuned),0.05,440,0,0.980403,1
+XGBoost (tuned),0.05,440,1,0.979574,1
+XGBoost (tuned),0.05,440,2,0.984149,1
+XGBoost (tuned),0.05,440,3,0.975619,1
+XGBoost (tuned),0.05,440,4,0.982901,1
+XGBoost (tuned),0.1,880,0,0.985624,1
+XGBoost (tuned),0.1,880,1,0.98562,1
+XGBoost (tuned),0.1,880,2,0.989997,1
+XGBoost (tuned),0.1,880,3,0.98375,1
+XGBoost (tuned),0.1,880,4,0.982695,1
+XGBoost (tuned),0.25,2200,0,0.985624,1
+XGBoost (tuned),0.25,2200,1,0.989997,1
+XGBoost (tuned),0.25,2200,2,0.990623,1
+XGBoost (tuned),0.25,2200,3,0.988747,1
+XGBoost (tuned),0.25,2200,4,0.99081,1
+XGBoost (tuned),0.5,4400,0,0.989998,1
+XGBoost (tuned),0.5,4400,1,0.991247,1
+XGBoost (tuned),0.5,4400,2,0.991247,1
+XGBoost (tuned),0.5,4400,3,0.991247,1
+XGBoost (tuned),0.5,4400,4,0.991248,1
+XGBoost (tuned),1,8800,0,0.990623,1
+XGBoost (tuned),1,8800,1,0.990623,1
+XGBoost (tuned),1,8800,2,0.990623,1
+XGBoost (tuned),1,8800,3,0.990623,1
+XGBoost (tuned),1,8800,4,0.990623,1
+"Compact best: XGB[T=10,d=4]",0.01,88,0,0.943459,0.98
+"Compact best: XGB[T=10,d=4]",0.01,88,1,0.894477,0.9075
+"Compact best: XGB[T=10,d=4]",0.01,88,2,0.906951,0.908333
+"Compact best: XGB[T=10,d=4]",0.01,88,3,0.929265,0.981667
+"Compact best: XGB[T=10,d=4]",0.01,88,4,0.956419,0.985
+"Compact best: XGB[T=10,d=4]",0.02,176,0,0.949803,0.984167
+"Compact best: XGB[T=10,d=4]",0.02,176,1,0.966552,0.965833
+"Compact best: XGB[T=10,d=4]",0.02,176,2,0.953058,0.951667
+"Compact best: XGB[T=10,d=4]",0.02,176,3,0.958888,0.98
+"Compact best: XGB[T=10,d=4]",0.02,176,4,0.952448,0.999167
+"Compact best: XGB[T=10,d=4]",0.05,440,0,0.977434,0.9975
+"Compact best: XGB[T=10,d=4]",0.05,440,1,0.986553,0.995833
+"Compact best: XGB[T=10,d=4]",0.05,440,2,0.98581,0.999167
+"Compact best: XGB[T=10,d=4]",0.05,440,3,0.979287,0.9975
+"Compact best: XGB[T=10,d=4]",0.05,440,4,0.978289,0.9875
+"Compact best: XGB[T=10,d=4]",0.1,880,0,0.985623,1
+"Compact best: XGB[T=10,d=4]",0.1,880,1,0.986873,1
+"Compact best: XGB[T=10,d=4]",0.1,880,2,0.988123,1
+"Compact best: XGB[T=10,d=4]",0.1,880,3,0.984367,1
+"Compact best: XGB[T=10,d=4]",0.1,880,4,0.988309,1
+"Compact best: XGB[T=10,d=4]",0.25,2200,0,0.986249,1
+"Compact best: XGB[T=10,d=4]",0.25,2200,1,0.990622,1
+"Compact best: XGB[T=10,d=4]",0.25,2200,2,0.990623,1
+"Compact best: XGB[T=10,d=4]",0.25,2200,3,0.989997,1
+"Compact best: XGB[T=10,d=4]",0.25,2200,4,0.99081,1
+"Compact best: XGB[T=10,d=4]",0.5,4400,0,0.990623,1
+"Compact best: XGB[T=10,d=4]",0.5,4400,1,0.991247,1
+"Compact best: XGB[T=10,d=4]",0.5,4400,2,0.991247,1
+"Compact best: XGB[T=10,d=4]",0.5,4400,3,0.991247,1
+"Compact best: XGB[T=10,d=4]",0.5,4400,4,0.991247,1
+"Compact best: XGB[T=10,d=4]",1,8800,0,0.990623,1
+"Compact best: XGB[T=10,d=4]",1,8800,1,0.990623,1
+"Compact best: XGB[T=10,d=4]",1,8800,2,0.990623,1
+"Compact best: XGB[T=10,d=4]",1,8800,3,0.990623,1
+"Compact best: XGB[T=10,d=4]",1,8800,4,0.990623,1

@@ -1,0 +1,702 @@
+
+========================================================================================
+Environment
+========================================================================================
+          item                                       value
+     cpu_model                    Intel(R) Core(TM) 7 240H
+  logical_cpus                                          16
+physical_cores                                          10
+       ram_gib                                     30.8000
+            os Linux-6.17.0-1033-oem-x86_64-with-glibc2.39
+        python                                      3.12.3
+         numpy                                       2.5.5
+        pandas                                       3.1.2
+         scipy                                      1.18.1
+  scikit-learn                                      1.10.0
+       xgboost                                       3.4.1
+      lightgbm                                       4.7.0
+    matplotlib                                      3.11.2
+        joblib                                       1.6.0
+ threadpoolctl                                       3.8.0
+[environment took 0.0 s]
+
+==============================================================================
+1. Basic structure
+==============================================================================
+Shape: 11000 rows x 8 columns
+
+Columns and dtypes:
+  'Voltage (V)'                  float64
+  'Current (A)'                  float64
+  'Motor Speed (RPM)'            float64
+  'Temperature (°C)'             float64
+  'Vibration (g)'                float64
+  'Ambient Temp (°C)'            float64
+  'Humidity (%)'                 float64
+  'Fault Label'                  int64
+
+Missing values per column:
+Voltage (V)          0
+Current (A)          0
+Motor Speed (RPM)    0
+Temperature (°C)     0
+Vibration (g)        0
+Ambient Temp (°C)    0
+Humidity (%)         0
+Fault Label          0
+
+Duplicate rows (all columns): 0
+Duplicate rows (features only, ignoring label): 0
+
+Descriptive statistics:
+                       count   mean    std    min    25%    50%    75%    max
+Voltage (V)       11000.0000 0.7286 0.2244 0.0000 0.6129 0.7976 0.8915 1.0000
+Current (A)       11000.0000 0.4317 0.2452 0.0000 0.2370 0.3962 0.6041 1.0000
+Motor Speed (RPM) 11000.0000 0.4430 0.2561 0.0000 0.2291 0.4132 0.6406 1.0000
+Temperature (°C)  11000.0000 0.3802 0.2299 0.0000 0.1971 0.3702 0.5205 1.0000
+Vibration (g)     11000.0000 0.2815 0.2405 0.0000 0.1099 0.2178 0.3457 1.0000
+Ambient Temp (°C) 11000.0000 0.4953 0.2860 0.0000 0.2496 0.4909 0.7437 1.0000
+Humidity (%)      11000.0000 0.5004 0.2902 0.0000 0.2467 0.5040 0.7499 1.0000
+Fault Label       11000.0000 1.0909 1.1643 0.0000 0.0000 1.0000 2.0000 3.0000
+
+==============================================================================
+2. Class counts
+==============================================================================
+  0 (Normal         ):  5000  (45.45%)
+  1 (Motor fault    ):  2000  (18.18%)
+  2 (Inverter fault ):  2000  (18.18%)
+  3 (Battery fault  ):  2000  (18.18%)
+
+==============================================================================
+3. Time-series / ordering check
+==============================================================================
+Columns whose name suggests time/index/id: none
+
+Lag-1 autocorrelation in file order (|r| ~ 0 means no temporal smoothness):
+  Voltage (V)            r = +0.0086
+  Current (A)            r = -0.0106
+  Motor Speed (RPM)      r = +0.0196
+  Temperature (°C)       r = +0.0043
+  Vibration (g)          r = -0.0103
+  Ambient Temp (°C)      r = -0.0218
+  Humidity (%)           r = +0.0052
+
+Label changes between consecutive rows: observed = 7623
+  under 1000 random shuffles: mean = 7637.7, std = 45.4, P(shuffle <= observed) = 0.367
+Spearman(row index, label) = +0.0126 (p = 0.187)
+
+Label proportions in 10 consecutive row blocks:
+col_0     0     1     2     3
+block                        
+0     0.461 0.174 0.171 0.195
+1     0.451 0.203 0.171 0.175
+2     0.460 0.180 0.200 0.160
+3     0.485 0.175 0.162 0.179
+4     0.459 0.177 0.175 0.188
+5     0.442 0.189 0.195 0.175
+6     0.462 0.174 0.169 0.195
+7     0.436 0.177 0.201 0.185
+8     0.445 0.165 0.189 0.201
+9     0.445 0.205 0.185 0.165
+
+==============================================================================
+4. Leakage check
+==============================================================================
+Non-numeric columns: none
+
+Single-feature depth-5 tree, 5-fold CV accuracy (majority-class rate = 0.4545):
+  Voltage (V)            acc = 0.7657
+  Current (A)            acc = 0.5195
+  Motor Speed (RPM)      acc = 0.4783
+  Temperature (°C)       acc = 0.5921
+  Vibration (g)          acc = 0.6720
+  Ambient Temp (°C)      acc = 0.4515
+  Humidity (%)           acc = 0.4525
+  <row index>            acc = 0.4538
+
+Number of unique values per column:
+Voltage (V)          11000
+Current (A)          11000
+Motor Speed (RPM)    11000
+Temperature (°C)     11000
+Vibration (g)        11000
+Ambient Temp (°C)    11000
+Humidity (%)         11000
+Fault Label              4
+
+==============================================================================
+5. Per-class statistics
+==============================================================================
+                   c0_mean  c0_std  c1_mean  c1_std  c2_mean  c2_std  c3_mean  c3_std
+Voltage (V)         0.8742  0.0725   0.8482  0.0582   0.6002  0.0569   0.3733  0.2172
+Current (A)         0.5482  0.2540   0.5030  0.1602   0.1680  0.0960   0.3330  0.1274
+Motor Speed (RPM)   0.5346  0.2715   0.2311  0.1361   0.4010  0.1922   0.4680  0.2300
+Temperature (°C)    0.2901  0.1645   0.3593  0.1643   0.2901  0.1658   0.7165  0.1634
+Vibration (g)       0.1850  0.1050   0.7233  0.1578   0.2270  0.1304   0.1354  0.0774
+Ambient Temp (°C)   0.4913  0.2846   0.4990  0.2903   0.4932  0.2835   0.5040  0.2879
+Humidity (%)        0.5007  0.2884   0.4919  0.2935   0.5076  0.2922   0.5007  0.2892
+
+==============================================================================
+6. ANOVA F-score, Kruskal-Wallis and mutual information with the label
+==============================================================================
+                    anova_F  anova_p  kruskal_p  mutual_info
+Voltage (V)       1.151e+04        0          0       0.8197
+Vibration (g)      1.18e+04        0          0       0.5722
+Current (A)            2042        0          0       0.4061
+Temperature (°C)       3498        0          0       0.3792
+Motor Speed (RPM)       855        0          0        0.211
+Ambient Temp (°C)     1.092   0.3512     0.3591      0.01262
+Humidity (%)         0.9763   0.4028     0.4115      0.01079
+
+Reference: MI of a random uniform noise column = 0.006834
+
+==============================================================================
+7. Marginal distribution shape (KS test vs. Uniform[0,1])
+==============================================================================
+  Voltage (V)            min=0.0000 max=1.0000 KS=0.3863 p=0
+  Current (A)            min=0.0000 max=1.0000 KS=0.1510 p=1.98e-219
+  Motor Speed (RPM)      min=0.0000 max=1.0000 KS=0.1122 p=4.22e-121
+  Temperature (°C)       min=0.0000 max=1.0000 KS=0.2677 p=0
+  Vibration (g)          min=0.0000 max=1.0000 KS=0.4181 p=0
+  Ambient Temp (°C)      min=0.0000 max=1.0000 KS=0.0110 p=0.14
+  Humidity (%)           min=0.0000 max=1.0000 KS=0.0067 p=0.702
+
+==============================================================================
+8. Largest absolute off-diagonal correlations
+==============================================================================
+(Label is nominal, so its Pearson r is only a rough indicator.)
+Voltage (V)        Fault Label        -0.8373
+Temperature (°C)   Fault Label        +0.5487
+Voltage (V)        Temperature (°C)   -0.4981
+Current (A)        Fault Label        -0.4792
+Voltage (V)        Current (A)        +0.3967
+Motor Speed (RPM)  Vibration (g)      -0.3517
+Voltage (V)        Vibration (g)      +0.2588
+Motor Speed (RPM)  Fault Label        -0.1347
+[EDA checks took 0.6 s]
+Saved fig01-fig03 (EDA).
+[EDA figures took 1.0 s]
+
+Split: train (8800, 7), test (2200, 7), random_state=42
+
+========================================================================================
+1a. Main comparison: repeated stratified CV (5 folds x 3 repeats) on the training split
+========================================================================================
+                model        accuracy precision_macro    recall_macro        f1_macro    fault_recall     false_alarm
+         RandomForest 0.9957 ± 0.0014 0.9943 ± 0.0019 0.9941 ± 0.0019 0.9942 ± 0.0020 0.9998 ± 0.0004 0.0000 ± 0.0000
+             LightGBM 0.9952 ± 0.0013 0.9935 ± 0.0019 0.9934 ± 0.0018 0.9934 ± 0.0019 0.9999 ± 0.0004 0.0002 ± 0.0004
+ HistGradientBoosting 0.9949 ± 0.0015 0.9932 ± 0.0021 0.9931 ± 0.0021 0.9931 ± 0.0021 0.9998 ± 0.0004 0.0002 ± 0.0004
+              XGBoost 0.9944 ± 0.0015 0.9925 ± 0.0021 0.9923 ± 0.0020 0.9924 ± 0.0021 0.9997 ± 0.0005 0.0001 ± 0.0003
+         DecisionTree 0.9932 ± 0.0021 0.9907 ± 0.0029 0.9906 ± 0.0029 0.9906 ± 0.0029 0.9999 ± 0.0003 0.0000 ± 0.0000
+            SVC (RBF) 0.9868 ± 0.0030 0.9835 ± 0.0041 0.9822 ± 0.0040 0.9827 ± 0.0040 0.9967 ± 0.0014 0.0008 ± 0.0008
+          MLP (64,32) 0.9848 ± 0.0048 0.9807 ± 0.0057 0.9798 ± 0.0059 0.9802 ± 0.0058 0.9967 ± 0.0032 0.0016 ± 0.0028
+   LogisticRegression 0.9835 ± 0.0027 0.9791 ± 0.0038 0.9780 ± 0.0037 0.9785 ± 0.0037 0.9960 ± 0.0022 0.0018 ± 0.0012
+            KNN (k=5) 0.9769 ± 0.0033 0.9735 ± 0.0030 0.9712 ± 0.0040 0.9718 ± 0.0036 0.9903 ± 0.0042 0.0079 ± 0.0035
+Dummy (most frequent) 0.4545 ± 0.0000 0.1136 ± 0.0000 0.2500 ± 0.0000 0.1562 ± 0.0000 0.0000 ± 0.0000 0.0000 ± 0.0000
+(std uses ddof=1 over the 15 folds; false_alarm = normal samples flagged as a fault)
+
+========================================================================================
+1b. Main comparison: fit on full training split, evaluate once on the test split
+========================================================================================
+                model  accuracy  precision_macro  recall_macro  f1_macro  fault_recall  false_alarm  n_errors
+         RandomForest    0.9936           0.9915        0.9912    0.9912        1.0000       0.0000        14
+             LightGBM    0.9936           0.9914        0.9912    0.9912        1.0000       0.0000        14
+ HistGradientBoosting    0.9936           0.9914        0.9912    0.9912        1.0000       0.0000        14
+              XGBoost    0.9927           0.9901        0.9900    0.9900        1.0000       0.0000        16
+         DecisionTree    0.9914           0.9882        0.9881    0.9881        1.0000       0.0000        19
+            SVC (RBF)    0.9855           0.9811        0.9800    0.9805        0.9975       0.0000        32
+          MLP (64,32)    0.9845           0.9791        0.9788    0.9789        0.9992       0.0000        34
+   LogisticRegression    0.9809           0.9749        0.9749    0.9749        0.9975       0.0030        42
+            KNN (k=5)    0.9741           0.9700        0.9685    0.9689        0.9892       0.0110        57
+Dummy (most frequent)    0.4545           0.1136        0.2500    0.1562        0.0000       0.0000      1200
+
+Per-class F1 on the test split:
+class                  Normal  Motor  Inverter  Battery
+model                                                  
+RandomForest           1.0000 1.0000    0.9828   0.9822
+LightGBM               1.0000 1.0000    0.9827   0.9823
+HistGradientBoosting   1.0000 1.0000    0.9827   0.9823
+XGBoost                1.0000 1.0000    0.9802   0.9798
+DecisionTree           1.0000 1.0000    0.9765   0.9760
+SVC (RBF)              0.9985 1.0000    0.9640   0.9596
+MLP (64,32)            0.9995 1.0000    0.9585   0.9577
+LogisticRegression     0.9970 1.0000    0.9497   0.9527
+KNN (k=5)              0.9880 0.9962    0.9415   0.9499
+Dummy (most frequent)  0.6250 0.0000    0.0000   0.0000
+
+Per-class recall on the test split:
+class                  Normal  Motor  Inverter  Battery
+model                                                  
+RandomForest           1.0000 1.0000    1.0000   0.9650
+LightGBM               1.0000 1.0000    0.9950   0.9700
+HistGradientBoosting   1.0000 1.0000    0.9950   0.9700
+XGBoost                1.0000 1.0000    0.9900   0.9700
+DecisionTree           1.0000 1.0000    0.9850   0.9675
+SVC (RBF)              1.0000 1.0000    0.9700   0.9500
+MLP (64,32)            1.0000 1.0000    0.9525   0.9625
+LogisticRegression     0.9970 1.0000    0.9450   0.9575
+KNN (k=5)              0.9890 0.9950    0.9650   0.9250
+Dummy (most frequent)  1.0000 0.0000    0.0000   0.0000
+
+========================================================================================
+1c. Paired statistical tests (A vs B)
+========================================================================================
+           A                  B  test_A_right_B_wrong  test_A_wrong_B_right  mcnemar_exact_p  cv_f1_diff_A_minus_B  cv_f1_t  cv_f1_corrected_p  cv_acc_diff_A_minus_B  cv_acc_corrected_p
+RandomForest       DecisionTree                     6                     1           0.1250                0.0035   3.1595             0.0070                 0.0025              0.0073
+RandomForest LogisticRegression                    31                     3           0.0000                0.0156  10.5208             0.0000                 0.0122              0.0000
+     XGBoost       DecisionTree                     6                     3           0.5078                0.0017   1.3439             0.2003                 0.0012              0.2194
+     XGBoost LogisticRegression                    31                     5           0.0000                0.0138   9.2962             0.0000                 0.0109              0.0000
+McNemar: exact binomial test on discordant test samples. t-test: Nadeau-Bengio corrected resampled t-test, 15 paired folds, df=14, two-sided.
+[1 main comparison took 12.6 s]
+
+========================================================================================
+2. Hyperparameter tuning (RandomizedSearchCV, 40 iterations, stratified 5-fold, macro F1)
+========================================================================================
+
+DecisionTree: best params {"max_depth": 7, "min_samples_leaf": 2}
+  search CV macro F1 (5-fold)     : 0.9942 ± 0.0022
+  repeated CV macro F1 (5x3)      : 0.9943 ± 0.0022   (default: 0.9906)
+  repeated CV fault recall        : 0.9999
+
+RandomForest: best params {"max_depth": 8, "max_features": 0.75, "min_samples_leaf": 2, "n_estimators": 500}
+  search CV macro F1 (5-fold)     : 0.9947 ± 0.0020
+  repeated CV macro F1 (5x3)      : 0.9945 ± 0.0022   (default: 0.9942)
+  repeated CV fault recall        : 0.9999
+
+XGBoost: best params {"colsample_bytree": 0.9648488261712865, "learning_rate": 0.156203869845265, "max_depth": 2, "n_estimators": 52, "subsample": 0.6873761748867334}
+  search CV macro F1 (5-fold)     : 0.9943 ± 0.0021
+  repeated CV macro F1 (5x3)      : 0.9940 ± 0.0021   (default: 0.9924)
+  repeated CV fault recall        : 0.9997
+[2 tuning took 73.4 s]
+
+========================================================================================
+3. Compact-model study
+========================================================================================
+Best CV model in the whole pool so far: RandomForest (tuned)
+
+Pareto front, macro F1 vs size:
+               model  cv_f1_mean  cv_f1_std  cv_fault_recall  p_vs_best  size_kb  total_nodes  latency_median_us
+  LogisticRegression      0.9785     0.0037           0.9960     0.0000   1.7363          NaN           172.2295
+DecisionTree (tuned)      0.9943     0.0022           0.9999     0.5625   3.7598      17.0000            59.9845
+       RF[T=25,d=12]      0.9945     0.0020           0.9998     0.8522 274.9619    2083.0000          1147.2835
+
+Pareto front, macro F1 vs single-sample latency:
+               model  cv_f1_mean  cv_f1_std  cv_fault_recall  p_vs_best  size_kb  total_nodes  latency_median_us
+        DecisionTree      0.9906     0.0029           0.9999     0.0032  13.0098      91.0000            59.5750
+DecisionTree (tuned)      0.9943     0.0022           0.9999     0.5625   3.7598      17.0000            59.9845
+       RF[T=25,d=12]      0.9945     0.0020           0.9998     0.8522 274.9619    2083.0000          1147.2835
+
+Full RF grid (CV macro F1 mean), rows = trees, columns = max_depth:
+max_depth_param   NaN    3.0    5.0    8.0    12.0
+n_estimators                                      
+1.0             0.9869 0.5269 0.7733 0.9810 0.9857
+5.0             0.9928 0.8809 0.9758 0.9923 0.9937
+10.0            0.9941 0.9764 0.9929 0.9932 0.9942
+25.0            0.9940 0.9820 0.9928 0.9932 0.9945
+50.0            0.9943 0.9907 0.9930 0.9937 0.9943
+100.0           0.9944 0.9908 0.9931 0.9938 0.9943
+200.0           0.9942 0.9798 0.9931 0.9936 0.9944
+
+Full XGB grid (CV macro F1 mean), rows = rounds, columns = max_depth:
+max_depth_param    2.0    3.0    4.0    6.0
+n_estimators                               
+10.0            0.9921 0.9921 0.9940 0.9942
+25.0            0.9942 0.9940 0.9939 0.9934
+50.0            0.9938 0.9931 0.9933 0.9929
+100.0           0.9929 0.9925 0.9925 0.9924
+200.0           0.9922 0.9918 0.9917 0.9921
+
+Configurations not significantly worse than the best (p >= 0.05): 22 of 58
+[3 compact study took 119.0 s]
+
+========================================================================================
+8. Final model selection (rule fixed in config.py before test results)
+========================================================================================
+Rule: eligible if CV macro F1 not significantly different from the best (corrected t-test, p >= 0.05) and CV fault recall >= 0.999;
+      then lowest median single-sample latency (ties within 10%), then smallest size, then CV macro F1 under noise sigma=0.05.
+Candidate pool: 67 configurations; best CV macro F1: RandomForest (tuned) (0.9945).
+Not significantly worse: 26; with fault recall >= 0.999: 26.
+
+Eligible candidates sorted by latency (first 15):
+               model   family  f1_macro_mean  f1_macro_std  fault_recall_mean  p_vs_best  latency_median_us  latency_p99_us   size_bytes  total_nodes  latency_tie
+DecisionTree (tuned)    tuned         0.9943        0.0022             0.9999     0.5625            59.9845         65.4758    3850.0000      17.0000         True
+       XGB[T=10,d=4] XGB grid         0.9940        0.0021             0.9997     0.1324            92.1620        209.3813   49907.0000     370.0000        False
+       XGB[T=10,d=6] XGB grid         0.9942        0.0022             0.9997     0.0621            96.2475        223.5477   53523.0000     476.0000        False
+       XGB[T=25,d=2] XGB grid         0.9942        0.0022             0.9997     0.1846           102.7150        248.6656   96928.0000     598.0000        False
+       XGB[T=50,d=2] XGB grid         0.9938        0.0023             0.9998     0.0617           104.7165        232.0894  179606.0000    1102.0000        False
+       XGB[T=25,d=4] XGB grid         0.9939        0.0022             0.9998     0.0972           109.4415        243.8984  106816.0000     888.0000        False
+     XGBoost (tuned)    tuned         0.9940        0.0021             0.9997     0.0964           114.4565        252.5568  188155.0000    1198.0000        False
+       XGB[T=50,d=4] XGB grid         0.9933        0.0021             0.9998     0.0641           118.3920        260.2222  201643.0000    1748.0000        False
+        RF[T=5,d=12]  RF grid         0.9937        0.0022             0.9994     0.1127           368.3550        605.0989   64409.0000     469.0000        False
+       RF[T=5,d=inf]  RF grid         0.9928        0.0020             0.9992     0.0691           372.0120        500.3380  103833.0000     777.0000        False
+            LightGBM  default         0.9934        0.0019             0.9999     0.0844           440.5730        566.3388 1357829.0000   23156.0000        False
+      RF[T=10,d=inf]  RF grid         0.9941        0.0020             0.9998     0.4525           530.5005        639.4023  172649.0000    1294.0000        False
+       RF[T=10,d=12]  RF grid         0.9942        0.0020             0.9998     0.4605           532.1615        702.1126  108137.0000     790.0000        False
+      RF[T=25,d=inf]  RF grid         0.9940        0.0021             0.9998     0.2569          1141.7270       1328.5264  425177.0000    3205.0000        False
+       RF[T=25,d=12]  RF grid         0.9945        0.0020             0.9998     0.8522          1147.2835       1386.5067  281561.0000    2083.0000        False
+
+Models within the 10% latency tie band: ['DecisionTree (tuned)']
+SELECTED FINAL MODEL: DecisionTree (tuned)
+Compact best (smallest eligible RF/XGB grid configuration): XGB[T=10,d=4]
+
+Final model, test split:
+              metric                value
+               model DecisionTree (tuned)
+    cv_f1_macro_mean               0.9943
+     cv_f1_macro_std               0.0022
+cv_fault_recall_mean               0.9999
+        cv_p_vs_best               0.5625
+       test_accuracy               0.9936
+test_precision_macro               0.9915
+   test_recall_macro               0.9912
+       test_f1_macro               0.9912
+   test_fault_recall               1.0000
+    test_false_alarm               0.0000
+       test_n_errors                   14
+   latency_median_us              59.9845
+      latency_p99_us              65.4758
+          size_bytes                 3850
+             n_trees                    1
+         total_nodes                   17
+           max_depth                    7
+            n_params                  NaN
+Saved results/final_model.joblib
+[8 selection took 30.0 s]
+
+========================================================================================
+4. Cost measurement
+========================================================================================
+               model  cv_f1_mean  train_s_1thread  train_s_allcores  latency_median_us  latency_p99_us  throughput_per_s  size_kb  n_trees  total_nodes  max_depth  n_params
+  LogisticRegression       0.979            0.020             0.031            172.230         189.653       4544365.410    1.736      NaN          NaN        NaN    32.000
+        DecisionTree       0.991            0.022             0.016             59.575          67.672      15576103.358   13.010    1.000       91.000     19.000       NaN
+        RandomForest       0.994            1.009             0.285           7630.273       10236.578        111962.883 3506.321  200.000    27212.000     28.000       NaN
+             XGBoost       0.992            0.161             0.099            130.047         269.439        344016.290  417.956  400.000     4544.000      6.000       NaN
+            LightGBM       0.993            0.254             0.714            440.573         566.339         94077.279 1326.005  400.000    23156.000     23.000       NaN
+HistGradientBoosting       0.993            0.409             0.310           1913.171        2402.723        100356.617 1147.062  400.000    19340.000     22.000       NaN
+           SVC (RBF)       0.983            0.140             0.143            210.560         303.024         41074.101   98.885      NaN          NaN        NaN  9156.000
+         MLP (64,32)       0.980            0.493             0.530            225.228         244.656       2245583.090   72.986      NaN          NaN        NaN  2724.000
+           KNN (k=5)       0.972            0.006             0.006            812.351        1031.785        105313.340 1173.946      NaN          NaN        NaN 61600.000
+DecisionTree (tuned)       0.994            0.015             0.015             59.984          65.476      14902422.913    3.760    1.000       17.000      7.000       NaN
+RandomForest (tuned)       0.995            3.931             0.862          17513.232       22346.454         52341.483 1680.556  500.000    11306.000      8.000       NaN
+     XGBoost (tuned)       0.994            0.096             0.046            114.457         252.557        564433.843  183.745  208.000     1198.000      2.000       NaN
+       XGB[T=10,d=4]       0.994            0.027             0.012             92.162         209.381       2358149.278   48.737   40.000      370.000      4.000       NaN
+Latency: median / p99 of 1000 single-row predict() calls after 100 warm-up calls, 1 thread.
+Throughput: one predict() on 2200 rows, 1 thread, median of 5. Train time: median of 5 fits.
+n_trees for boosting = rounds x 4 classes. n_params: LR/MLP weights, SVC support-vector values, KNN stored training values (after scaler).
+[4 cost took 53.3 s]
+
+========================================================================================
+5a. Feature importance (permutation on the test split, 10 repeats, macro F1; intrinsic)
+========================================================================================
+Permutation importance (mean drop in test macro F1):
+model              Compact best: XGB[T=10,d=4]  DecisionTree (tuned) [final]  RandomForest (tuned)  XGBoost (tuned)
+feature                                                                                                            
+Voltage (V)                             0.4539                        0.5094                0.5094           0.4002
+Current (A)                             0.0346                        0.1591                0.1591           0.0276
+Motor Speed (RPM)                       0.0034                        0.0370                0.0370           0.0033
+Temperature (°C)                        0.1719                        0.0580                0.0580           0.1193
+Vibration (g)                           0.2559                        0.2519                0.2519           0.2612
+Ambient Temp (°C)                       0.0000                        0.0000                0.0000           0.0000
+Humidity (%)                            0.0000                        0.0000                0.0000           0.0000
+
+Intrinsic importance (impurity for DT/RF, gain for XGBoost; normalised to sum 1):
+model              Compact best: XGB[T=10,d=4]  DecisionTree (tuned) [final]  RandomForest (tuned)  XGBoost (tuned)
+feature                                                                                                            
+Voltage (V)                             0.2700                        0.4361                0.4446           0.2627
+Current (A)                             0.0378                        0.0207                0.0363           0.1157
+Motor Speed (RPM)                       0.0135                        0.0040                0.0257           0.0724
+Temperature (°C)                        0.1362                        0.1612                0.1548           0.2294
+Vibration (g)                           0.5424                        0.3779                0.3384           0.3198
+Ambient Temp (°C)                       0.0000                        0.0000                0.0001           0.0000
+Humidity (%)                            0.0000                        0.0000                0.0000           0.0000
+
+========================================================================================
+5b. Ablation: only the 5 informative features (drop Ambient Temp and Humidity)
+========================================================================================
+                       model  cv_f1_7feat  cv_f1_5feat  cv_f1_delta  cv_delta_p  test_f1_7feat  test_f1_5feat  test_fault_recall_7feat  test_fault_recall_5feat  size_kb_7feat  size_kb_5feat  nodes_7feat  nodes_5feat  latency_us_7feat  latency_us_5feat
+          LogisticRegression       0.9785       0.9786       0.0001      0.8844         0.9749         0.9753                   0.9975                   0.9975         1.7363         1.6270          NaN          NaN          172.2295          180.5425
+DecisionTree (tuned) [final]       0.9943       0.9944       0.0001      0.6534         0.9912         0.9912                   1.0000                   1.0000         3.7598         3.7441      17.0000      17.0000           59.9845           68.8025
+        RandomForest (tuned)       0.9945       0.9945      -0.0000      0.8990         0.9912         0.9912                   1.0000                   1.0000      1680.5557      1730.9932   11306.0000   11772.0000        17513.2315        18262.2265
+             XGBoost (tuned)       0.9940       0.9940      -0.0000      0.9995         0.9906         0.9906                   1.0000                   1.0000       183.7451       183.8115    1198.0000    1200.0000          114.4565          128.2760
+ Compact best: XGB[T=10,d=4]       0.9940       0.9940       0.0000      1.0000         0.9906         0.9906                   1.0000                   1.0000        48.7373        48.7373     370.0000     370.0000           92.1620          114.7010
+cv_delta_p: corrected resampled t-test, 5 vs 7 features on the same 15 folds.
+
+========================================================================================
+5c. Drop-one-sensor study for the final model (DecisionTree (tuned))
+========================================================================================
+          dropped           cv_f1  cv_f1_mean  cv_f1_delta  cv_delta_p  cv_fault_recall  test_f1  test_fault_recall
+           (none) 0.9943 ± 0.0022      0.9943       0.0000      1.0000           0.9999   0.9912             1.0000
+      Voltage (V) 0.8869 ± 0.0064      0.8869      -0.1074      0.0000           0.9933   0.8865             0.9942
+      Current (A) 0.9875 ± 0.0027      0.9875      -0.0069      0.0000           0.9999   0.9881             1.0000
+Motor Speed (RPM) 0.9926 ± 0.0023      0.9926      -0.0018      0.0411           0.9999   0.9906             1.0000
+ Temperature (°C) 0.9722 ± 0.0037      0.9722      -0.0222      0.0000           0.9999   0.9699             1.0000
+    Vibration (g) 0.9187 ± 0.0066      0.9187      -0.0757      0.0000           0.9989   0.9162             0.9992
+Ambient Temp (°C) 0.9944 ± 0.0022      0.9944       0.0001      0.6534           0.9999   0.9912             1.0000
+     Humidity (%) 0.9943 ± 0.0022      0.9943       0.0000      1.0000           0.9999   0.9912             1.0000
+[5 features took 30.3 s]
+
+========================================================================================
+6a. Robustness to Gaussian sensor noise on the test split (10 seeds, no clipping)
+========================================================================================
+Test macro F1 (mean over 10 noise seeds):
+sigma                          0.00   0.02   0.05   0.10   0.20
+model                                                          
+LogisticRegression           0.9749 0.9706 0.9467 0.8708 0.7013
+DecisionTree                 0.9881 0.9358 0.8539 0.7219 0.5377
+DecisionTree (tuned) [final] 0.9912 0.9395 0.8558 0.7233 0.5391
+RandomForest (tuned)         0.9912 0.9396 0.8562 0.7235 0.5393
+XGBoost (tuned)              0.9906 0.9705 0.9219 0.8300 0.6575
+Compact best: XGB[T=10,d=4]  0.9906 0.9667 0.9113 0.8002 0.6221
+
+Std over seeds:
+sigma                          0.00   0.02   0.05   0.10   0.20
+model                                                          
+LogisticRegression           0.0000 0.0022 0.0033 0.0058 0.0099
+DecisionTree                 0.0000 0.0042 0.0061 0.0094 0.0114
+DecisionTree (tuned) [final] 0.0000 0.0041 0.0059 0.0091 0.0113
+RandomForest (tuned)         0.0000 0.0041 0.0058 0.0089 0.0112
+XGBoost (tuned)              0.0000 0.0031 0.0040 0.0085 0.0035
+Compact best: XGB[T=10,d=4]  0.0000 0.0027 0.0051 0.0081 0.0095
+
+Fault recall (mean over seeds):
+sigma                          0.00   0.02   0.05   0.10   0.20
+model                                                          
+LogisticRegression           0.9975 0.9962 0.9820 0.9437 0.8779
+DecisionTree                 1.0000 0.9967 0.9822 0.9462 0.8871
+DecisionTree (tuned) [final] 1.0000 0.9967 0.9822 0.9462 0.8871
+RandomForest (tuned)         1.0000 0.9967 0.9822 0.9462 0.8871
+XGBoost (tuned)              1.0000 0.9957 0.9788 0.9408 0.8827
+Compact best: XGB[T=10,d=4]  1.0000 0.9897 0.9593 0.9077 0.8339
+
+========================================================================================
+6b. Failed sensor: one informative sensor replaced by its training mean (test split)
+========================================================================================
+Macro F1 drop (clean minus failed):
+failed_sensor                 Voltage (V)  Current (A)  Motor Speed (RPM)  Temperature (°C)  Vibration (g)
+model                                                                                                     
+LogisticRegression                 0.1442       0.0481             0.0006            0.1031         0.2888
+DecisionTree                       0.9112       0.3215             0.0000            0.0201         0.2898
+DecisionTree (tuned) [final]       0.9143       0.3246             0.0006            0.0233         0.2917
+RandomForest (tuned)               0.9143       0.3246             0.0006            0.0233         0.2917
+XGBoost (tuned)                    0.2559       0.0411             0.0006            0.1528         0.2948
+Compact best: XGB[T=10,d=4]        0.5558       0.0554             0.0006            0.2944         0.2923
+
+Fault recall with the failed sensor:
+failed_sensor                 Voltage (V)  Current (A)  Motor Speed (RPM)  Temperature (°C)  Vibration (g)
+model                                                                                                     
+LogisticRegression                 0.8758       0.9867             0.9975            0.9842         0.6658
+DecisionTree                       1.0000       1.0000             1.0000            1.0000         0.6667
+DecisionTree (tuned) [final]       1.0000       1.0000             1.0000            1.0000         0.6667
+RandomForest (tuned)               1.0000       1.0000             1.0000            1.0000         0.6667
+XGBoost (tuned)                    1.0000       1.0000             1.0000            0.9975         0.6667
+Compact best: XGB[T=10,d=4]        0.7308       1.0000             1.0000            0.8650         0.6667
+
+========================================================================================
+6c. Learning curve (stratified subsamples of the training split, 5 seeds, test macro F1)
+========================================================================================
+n_train                        88     176    440    880    2200   4400   8800
+model                                                                        
+LogisticRegression           0.9418 0.9519 0.9596 0.9658 0.9705 0.9721 0.9749
+DecisionTree                 0.9388 0.9654 0.9745 0.9792 0.9844 0.9866 0.9872
+DecisionTree (tuned) [final] 0.9368 0.9643 0.9734 0.9816 0.9881 0.9911 0.9912
+RandomForest (tuned)         0.9525 0.9711 0.9813 0.9852 0.9900 0.9912 0.9912
+XGBoost (tuned)              0.9464 0.9690 0.9805 0.9855 0.9892 0.9910 0.9906
+Compact best: XGB[T=10,d=4]  0.9261 0.9561 0.9815 0.9867 0.9897 0.9911 0.9906
+(columns = number of training samples)
+[6 robustness took 50.0 s]
+
+========================================================================================
+7. Error analysis on the test split
+========================================================================================
+
+Confusion matrix, DecisionTree (tuned) (final model) - counts:
+               pred Normal  pred Motor  pred Inverter  pred Battery
+true Normal           1000           0              0             0
+true Motor               0         400              0             0
+true Inverter            0           0            400             0
+true Battery             0           0             14           386
+
+Confusion matrix, DecisionTree - counts:
+               pred Normal  pred Motor  pred Inverter  pred Battery
+true Normal           1000           0              0             0
+true Motor               0         400              0             0
+true Inverter            0           0            394             6
+true Battery             0           0             13           387
+
+Confusion matrix, LogisticRegression - counts:
+               pred Normal  pred Motor  pred Inverter  pred Battery
+true Normal            997           0              3             0
+true Motor               0         400              0             0
+true Inverter            1           0            378            21
+true Battery             2           0             15           383
+
+Confused class pairs (true -> predicted):
+               model     true     pred  count
+DecisionTree (tuned)  Battery Inverter     14
+        DecisionTree  Battery Inverter     13
+        DecisionTree Inverter  Battery      6
+  LogisticRegression Inverter  Battery     21
+  LogisticRegression  Battery Inverter     15
+  LogisticRegression   Normal Inverter      3
+  LogisticRegression  Battery   Normal      2
+  LogisticRegression Inverter   Normal      1
+
+Misclassified test samples of the final model (14 of 2200):
+ test_row  Voltage  Current  Motor speed  Temperature  Vibration  Ambient temp.  Humidity    true     pred  DT_also_wrong  LR_also_wrong
+      119    0.513    0.156        0.159        0.457      0.046          0.476     0.129 Battery Inverter           True           True
+      321    0.562    0.141        0.180        0.485      0.016          0.645     0.966 Battery Inverter           True           True
+      499    0.682    0.151        0.443        0.544      0.059          0.870     0.454 Battery Inverter          False           True
+      504    0.520    0.266        0.454        0.549      0.217          0.069     0.636 Battery Inverter           True          False
+      708    0.505    0.302        0.550        0.456      0.229          0.796     0.739 Battery Inverter           True           True
+      816    0.543    0.327        0.199        0.500      0.090          0.791     0.312 Battery Inverter           True          False
+      888    0.537    0.229        0.491        0.550      0.109          0.261     0.509 Battery Inverter           True          False
+     1168    0.611    0.249        0.315        0.448      0.102          0.230     0.462 Battery Inverter           True           True
+     1489    0.669    0.143        0.072        0.531      0.137          0.812     0.533 Battery Inverter           True           True
+     1508    0.516    0.152        0.733        0.499      0.162          0.093     0.369 Battery Inverter           True           True
+     1708    0.552    0.255        0.582        0.448      0.032          0.917     0.721 Battery Inverter           True           True
+     1984    0.629    0.175        0.600        0.525      0.217          0.629     0.325 Battery Inverter           True           True
+     2108    0.691    0.128        0.557        0.432      0.183          0.212     1.000 Battery Inverter           True           True
+     2177    0.611    0.308        0.569        0.478      0.143          0.181     0.287 Battery Inverter           True           True
+
+Per-class training ranges of the informative features (min / 5th pct / median / 95th pct / max):
+   class     feature   p05  median   p95   min   max
+  Normal     Voltage 0.763   0.875 0.988 0.750 1.000
+  Normal     Current 0.157   0.544 0.953 0.111 1.000
+  Normal Motor speed 0.113   0.537 0.956 0.067 1.000
+  Normal Temperature 0.031   0.294 0.543 0.000 0.571
+  Normal   Vibration 0.019   0.185 0.347 0.000 0.364
+   Motor     Voltage 0.760   0.848 0.940 0.750 0.950
+   Motor     Current 0.249   0.505 0.749 0.223 0.777
+   Motor Motor speed 0.020   0.229 0.447 0.000 0.466
+   Motor Temperature 0.104   0.360 0.613 0.071 0.643
+   Motor   Vibration 0.483   0.714 0.972 0.455 0.999
+Inverter     Voltage 0.510   0.602 0.688 0.500 0.700
+Inverter     Current 0.015   0.172 0.312 0.000 0.333
+Inverter Motor speed 0.096   0.398 0.702 0.067 0.733
+Inverter Temperature 0.028   0.295 0.547 0.000 0.571
+Inverter   Vibration 0.021   0.231 0.429 0.000 0.455
+ Battery     Voltage 0.034   0.370 0.710 0.000 0.749
+ Battery     Current 0.136   0.334 0.528 0.112 0.556
+ Battery Motor speed 0.104   0.473 0.821 0.067 0.865
+ Battery Temperature 0.457   0.717 0.969 0.429 1.000
+ Battery   Vibration 0.014   0.132 0.257 0.000 0.273
+
+Region of each misclassified sample (count of the 5 informative features whose value lies inside the class's training min-max range):
+  row  119  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.513, Current=0.156, Motor speed=0.159, Temperature=0.457, Vibration=0.046
+  row  321  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.562, Current=0.141, Motor speed=0.180, Temperature=0.485, Vibration=0.016
+  row  499  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.682, Current=0.151, Motor speed=0.443, Temperature=0.544, Vibration=0.059
+  row  504  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.520, Current=0.266, Motor speed=0.454, Temperature=0.549, Vibration=0.217
+  row  708  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.505, Current=0.302, Motor speed=0.550, Temperature=0.456, Vibration=0.229
+  row  816  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.543, Current=0.327, Motor speed=0.199, Temperature=0.500, Vibration=0.090
+  row  888  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.537, Current=0.229, Motor speed=0.491, Temperature=0.550, Vibration=0.109
+  row 1168  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.611, Current=0.249, Motor speed=0.315, Temperature=0.448, Vibration=0.102
+  row 1489  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.669, Current=0.143, Motor speed=0.072, Temperature=0.531, Vibration=0.137
+  row 1508  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.516, Current=0.152, Motor speed=0.733, Temperature=0.499, Vibration=0.162
+  row 1708  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.552, Current=0.255, Motor speed=0.582, Temperature=0.448, Vibration=0.032
+  row 1984  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.629, Current=0.175, Motor speed=0.600, Temperature=0.525, Vibration=0.217
+  row 2108  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.691, Current=0.128, Motor speed=0.557, Temperature=0.432, Vibration=0.183
+  row 2177  Battery -> Inverter in true range 5/5, in predicted range 5/5 | Voltage=0.611, Current=0.308, Motor speed=0.569, Temperature=0.478, Vibration=0.143
+
+Share of identical predictions on the clean test split:
+                              LogisticRegression  DecisionTree  DecisionTree (tuned) [final]  RandomForest (tuned)  XGBoost (tuned)  Compact best: XGB[T=10,d=4]
+LogisticRegression                        1.0000        0.9823                        0.9845                0.9845           0.9850                       0.9850
+DecisionTree                              0.9823        1.0000                        0.9968                0.9968           0.9964                       0.9964
+DecisionTree (tuned) [final]              0.9845        0.9968                        1.0000                1.0000           0.9995                       0.9995
+RandomForest (tuned)                      0.9845        0.9968                        1.0000                1.0000           0.9995                       0.9995
+XGBoost (tuned)                           0.9850        0.9964                        0.9995                0.9995           1.0000                       1.0000
+Compact best: XGB[T=10,d=4]               0.9850        0.9964                        0.9995                0.9995           1.0000                       1.0000
+
+Decision rules of the final model (17 nodes, depth 7, 9 leaves):
+|--- Voltage <= 0.750
+|   |--- Temperature <= 0.571
+|   |   |--- Voltage <= 0.499
+|   |   |   |--- class: Battery
+|   |   |--- Voltage >  0.499
+|   |   |   |--- Current <= 0.333
+|   |   |   |   |--- Motor speed <= 0.744
+|   |   |   |   |   |--- Voltage <= 0.707
+|   |   |   |   |   |   |--- Temperature <= 0.542
+|   |   |   |   |   |   |   |--- class: Inverter
+|   |   |   |   |   |   |--- Temperature >  0.542
+|   |   |   |   |   |   |   |--- class: Inverter
+|   |   |   |   |   |--- Voltage >  0.707
+|   |   |   |   |   |   |--- class: Battery
+|   |   |   |   |--- Motor speed >  0.744
+|   |   |   |   |   |--- class: Battery
+|   |   |   |--- Current >  0.333
+|   |   |   |   |--- class: Battery
+|   |--- Temperature >  0.571
+|   |   |--- class: Battery
+|--- Voltage >  0.750
+|   |--- Vibration <= 0.409
+|   |   |--- class: Normal
+|   |--- Vibration >  0.409
+|   |   |--- class: Motor
+
+[7 errors took 0.3 s]
+
+========================================================================================
+9. Noise-augmented training (original + 2 noisy copies, clipped to [0, 1])
+========================================================================================
+               model  sigma_train  cv_f1_clean_mean  cv_delta_p  size_kb  total_nodes  max_depth  latency_median_us  test_f1_s0.0  test_f1_s0.02  test_f1_s0.05  test_f1_s0.1  test_f1_s0.2
+  LogisticRegression       0.0000            0.9785      1.0000   1.7363          NaN        NaN           215.1665        0.9749         0.9706         0.9467        0.8708        0.7013
+  LogisticRegression       0.0200            0.9790      0.3287   1.7363          NaN        NaN           219.5015        0.9762         0.9717         0.9465        0.8693        0.6972
+  LogisticRegression       0.0500            0.9782      0.6279   1.7363          NaN        NaN           196.4855        0.9734         0.9691         0.9487        0.8790        0.7117
+DecisionTree (tuned)       0.0000            0.9943      1.0000   3.7598      17.0000     7.0000            68.0240        0.9912         0.9395         0.8558        0.7233        0.5391
+DecisionTree (tuned)       0.0200            0.9898      0.0013  13.5098      95.0000     7.0000            66.0340        0.9895         0.9813         0.9343        0.8277        0.6430
+DecisionTree (tuned)       0.0500            0.9841      0.0006  20.2598     149.0000     7.0000            68.1135        0.9849         0.9795         0.9503        0.8600        0.6658
+     XGBoost (tuned)       0.0000            0.9940      1.0000 183.7451    1198.0000     2.0000           122.4240        0.9906         0.9705         0.9219        0.8300        0.6575
+     XGBoost (tuned)       0.0200            0.9928      0.0071 190.9834    1416.0000     2.0000           125.1545        0.9906         0.9842         0.9468        0.8546        0.6721
+     XGBoost (tuned)       0.0500            0.9888      0.0000 191.5811    1434.0000     2.0000           140.4060        0.9897         0.9847         0.9588        0.8753        0.6880
+       XGB[T=10,d=4]       0.0000            0.9940      1.0000  48.7373     370.0000     4.0000           117.5205        0.9906         0.9667         0.9113        0.8002        0.6221
+       XGB[T=10,d=4]       0.0200            0.9913      0.0022  65.7070     880.0000     4.0000           116.1520        0.9906         0.9830         0.9422        0.8425        0.6544
+       XGB[T=10,d=4]       0.0500            0.9880      0.0000  73.6758    1120.0000     4.0000           116.0930        0.9874         0.9831         0.9581        0.8761        0.6907
+cv_delta_p: corrected t-test of clean CV macro F1 vs the same model without augmentation.
+
+Test fault recall under test noise:
+               model  sigma_train  test_fault_recall_s0.0  test_fault_recall_s0.02  test_fault_recall_s0.05  test_fault_recall_s0.1  test_fault_recall_s0.2
+  LogisticRegression       0.0000                  0.9975                   0.9962                   0.9820                  0.9437                  0.8779
+  LogisticRegression       0.0200                  0.9983                   0.9970                   0.9818                  0.9447                  0.8807
+  LogisticRegression       0.0500                  0.9967                   0.9947                   0.9815                  0.9450                  0.8813
+DecisionTree (tuned)       0.0000                  1.0000                   0.9967                   0.9822                  0.9462                  0.8871
+DecisionTree (tuned)       0.0200                  0.9992                   0.9966                   0.9740                  0.9315                  0.8659
+DecisionTree (tuned)       0.0500                  0.9975                   0.9970                   0.9822                  0.9367                  0.8595
+     XGBoost (tuned)       0.0000                  1.0000                   0.9957                   0.9788                  0.9408                  0.8827
+     XGBoost (tuned)       0.0200                  1.0000                   0.9977                   0.9793                  0.9379                  0.8613
+     XGBoost (tuned)       0.0500                  0.9983                   0.9961                   0.9798                  0.9361                  0.8588
+       XGB[T=10,d=4]       0.0000                  1.0000                   0.9897                   0.9593                  0.9077                  0.8339
+       XGB[T=10,d=4]       0.0200                  1.0000                   0.9968                   0.9806                  0.9382                  0.8614
+       XGB[T=10,d=4]       0.0500                  0.9975                   0.9963                   0.9808                  0.9315                  0.8289
+[9 augmentation took 18.8 s]
+
+========================================================================================
+10. Deployment: generated Python and C versions of the final tree
+========================================================================================
+sklearn tree: 17 nodes, 9 leaves; generated code after collapsing same-class subtrees: 8 leaves, 7 comparisons.
+Wrote results/final_model_tree.py and results/final_model_tree.c
+Python export vs sklearn: identical on 2200/2200 clean test rows and 90200/90200 rows including the noisy test copies.
+C export vs sklearn: identical on 2200/2200 test rows. gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, -O2.
+C ns/prediction per run: 1.141, 1.149, 1.183, 1.213, 1.821
+                 implementation  median_us  p99_us  identical_test_rows  n_test_rows  ns_per_prediction  ns_min_run  ns_max_run  speedup_vs_sklearn
+ scikit-learn predict() (1 row)    59.9845 65.4758                 2200         2200                NaN         NaN         NaN              1.0000
+       generated Python if-else     0.1040  0.1700                 2200         2200                NaN         NaN         NaN            576.7740
+generated C, gcc -O2 (hot loop)     0.0012     NaN                 2200         2200             1.1829      1.1405      1.8214          50709.6965
+[10 deployment took 0.2 s]
+
+========================================================================================
+Runtime per stage
+========================================================================================
+  environment               0.0 s
+  EDA checks                0.6 s
+  EDA figures               1.0 s
+  1 main comparison        12.6 s
+  2 tuning                 73.4 s
+  3 compact study         119.0 s
+  8 selection              30.0 s
+  4 cost                   53.3 s
+  5 features               30.3 s
+  6 robustness             50.0 s
+  7 errors                  0.3 s
+  9 augmentation           18.8 s
+  10 deployment             0.2 s
+  TOTAL                   389.4 s

@@ -1,0 +1,31 @@
+model,sigma,f1_mean,f1_std,fault_recall_mean,false_alarm_mean
+LogisticRegression,0,0.974871,0,0.9975,0.003
+LogisticRegression,0.02,0.970579,0.0022082,0.996167,0.0073
+LogisticRegression,0.05,0.946659,0.0032809,0.982,0.0332
+LogisticRegression,0.1,0.870802,0.00579358,0.943667,0.115
+LogisticRegression,0.2,0.701331,0.00985814,0.877917,0.3036
+DecisionTree,0,0.988124,0,1,0
+DecisionTree,0.02,0.935818,0.00423361,0.996667,0.0348
+DecisionTree,0.05,0.853871,0.0061455,0.98225,0.0998
+DecisionTree,0.1,0.721881,0.00944071,0.946167,0.2231
+DecisionTree,0.2,0.537714,0.0114375,0.887083,0.4068
+DecisionTree (tuned) [final],0,0.991247,0,1,0
+DecisionTree (tuned) [final],0.02,0.939528,0.0040932,0.996667,0.0348
+DecisionTree (tuned) [final],0.05,0.855828,0.00593322,0.98225,0.0998
+DecisionTree (tuned) [final],0.1,0.723316,0.00905924,0.946167,0.2231
+DecisionTree (tuned) [final],0.2,0.539077,0.0113132,0.887083,0.4068
+RandomForest (tuned),0,0.991247,0,1,0
+RandomForest (tuned),0.02,0.939588,0.00405594,0.996667,0.0348
+RandomForest (tuned),0.05,0.856188,0.00578187,0.98225,0.0998
+RandomForest (tuned),0.1,0.723496,0.00891995,0.946167,0.223
+RandomForest (tuned),0.2,0.539313,0.0111951,0.887083,0.4066
+XGBoost (tuned),0,0.990623,0,1,0
+XGBoost (tuned),0.02,0.970451,0.00311293,0.99575,0.0203
+XGBoost (tuned),0.05,0.921936,0.00398507,0.97875,0.0683
+XGBoost (tuned),0.1,0.830028,0.00848731,0.940833,0.1676
+XGBoost (tuned),0.2,0.65751,0.00347769,0.88275,0.362
+"Compact best: XGB[T=10,d=4]",0,0.990623,0,1,0
+"Compact best: XGB[T=10,d=4]",0.02,0.966713,0.00271177,0.989667,0.0231
+"Compact best: XGB[T=10,d=4]",0.05,0.911299,0.00510694,0.959333,0.0696
+"Compact best: XGB[T=10,d=4]",0.1,0.800204,0.00805244,0.907667,0.1763
+"Compact best: XGB[T=10,d=4]",0.2,0.62211,0.00945892,0.833917,0.3526

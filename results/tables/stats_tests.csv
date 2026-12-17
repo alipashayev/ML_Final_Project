@@ -1,0 +1,5 @@
+A,B,test_A_right_B_wrong,test_A_wrong_B_right,mcnemar_exact_p,cv_f1_diff_A_minus_B,cv_f1_t,cv_f1_corrected_p,cv_acc_diff_A_minus_B,cv_acc_corrected_p
+RandomForest,DecisionTree,6,1,0.125,0.00351979,3.15952,0.00695867,0.00253788,0.0073029
+RandomForest,LogisticRegression,31,3,7.66013e-07,0.015629,10.5208,4.96308e-08,0.012197,2.02986e-08
+XGBoost,DecisionTree,6,3,0.507812,0.00172788,1.34393,0.200348,0.00121212,0.219431
+XGBoost,LogisticRegression,31,5,1.29135e-05,0.0138371,9.29616,2.28888e-07,0.0108712,8.61019e-08

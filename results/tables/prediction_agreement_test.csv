@@ -1,0 +1,7 @@
+,LogisticRegression,DecisionTree,DecisionTree (tuned) [final],RandomForest (tuned),XGBoost (tuned),"Compact best: XGB[T=10,d=4]"
+LogisticRegression,1,0.982273,0.984545,0.984545,0.985,0.985
+DecisionTree,0.982273,1,0.996818,0.996818,0.996364,0.996364
+DecisionTree (tuned) [final],0.984545,0.996818,1,1,0.999545,0.999545
+RandomForest (tuned),0.984545,0.996818,1,1,0.999545,0.999545
+XGBoost (tuned),0.985,0.996364,0.999545,0.999545,1,1
+"Compact best: XGB[T=10,d=4]",0.985,0.996364,0.999545,0.999545,1,1

@@ -1,0 +1,29 @@
+model,feature,perm_mean,perm_std,intrinsic
+DecisionTree (tuned) [final],Voltage (V),0.509366,0.00688773,0.436064
+DecisionTree (tuned) [final],Current (A),0.159054,0.00865852,0.0207329
+DecisionTree (tuned) [final],Motor Speed (RPM),0.0369861,0.00494511,0.00404491
+DecisionTree (tuned) [final],Temperature (°C),0.0579877,0.0038554,0.161224
+DecisionTree (tuned) [final],Vibration (g),0.251854,0.00487648,0.377934
+DecisionTree (tuned) [final],Ambient Temp (°C),0,0,0
+DecisionTree (tuned) [final],Humidity (%),0,0,0
+RandomForest (tuned),Voltage (V),0.509366,0.00688773,0.444613
+RandomForest (tuned),Current (A),0.159054,0.00865852,0.036334
+RandomForest (tuned),Motor Speed (RPM),0.0369861,0.00494511,0.0256777
+RandomForest (tuned),Temperature (°C),0.0579877,0.0038554,0.154786
+RandomForest (tuned),Vibration (g),0.251854,0.00487648,0.338438
+RandomForest (tuned),Ambient Temp (°C),0,0,0.000103497
+RandomForest (tuned),Humidity (%),0,0,4.75804e-05
+XGBoost (tuned),Voltage (V),0.400211,0.00637338,0.262673
+XGBoost (tuned),Current (A),0.0275967,0.00339576,0.115679
+XGBoost (tuned),Motor Speed (RPM),0.00331049,0.00214769,0.0724294
+XGBoost (tuned),Temperature (°C),0.119263,0.00596243,0.229394
+XGBoost (tuned),Vibration (g),0.261152,0.00601914,0.319824
+XGBoost (tuned),Ambient Temp (°C),0,0,0
+XGBoost (tuned),Humidity (%),0,0,0
+"Compact best: XGB[T=10,d=4]",Voltage (V),0.453875,0.00657202,0.270002
+"Compact best: XGB[T=10,d=4]",Current (A),0.0345593,0.00449233,0.0378242
+"Compact best: XGB[T=10,d=4]",Motor Speed (RPM),0.00343541,0.00211475,0.0135418
+"Compact best: XGB[T=10,d=4]",Temperature (°C),0.171926,0.004409,0.13621
+"Compact best: XGB[T=10,d=4]",Vibration (g),0.255894,0.00564661,0.542423
+"Compact best: XGB[T=10,d=4]",Ambient Temp (°C),0,0,0
+"Compact best: XGB[T=10,d=4]",Humidity (%),0,0,0

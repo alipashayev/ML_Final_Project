@@ -1,0 +1,15 @@
+stage,seconds
+environment,0.0119375
+EDA checks,0.620363
+EDA figures,1.00895
+1 main comparison,12.5567
+2 tuning,73.3529
+3 compact study,118.984
+8 selection,29.9509
+4 cost,53.3396
+5 features,30.2555
+6 robustness,50.0329
+7 errors,0.314966
+9 augmentation,18.7534
+10 deployment,0.227599
+TOTAL,389.42
