@@ -1,0 +1,32 @@
+Training split: 8800 samples, class counts [4000, 1600, 1600, 1600]
+  done: Dummy (most_frequent)
+  done: Dummy (stratified)
+  done: LogisticRegression
+  done: DecisionTree
+  done: RandomForest
+  done: ExtraTrees
+  done: HistGradientBoosting
+  done: SVC (RBF)
+  done: KNeighbors
+  done: MLP (64,32)
+  done: XGBoost
+  done: LightGBM
+
+Stratified 5-fold CV on the 80 % training split (sorted by macro F1):
+                model        accuracy        macro F1    fault recall fit (s) pred (µs/sample) size (KB)
+         RandomForest 0.9956 ± 0.0015 0.9940 ± 0.0021 0.9998 ± 0.0004   0.286             6.84    3486.0
+             LightGBM 0.9950 ± 0.0015 0.9932 ± 0.0021 0.9998 ± 0.0004   0.795             1.12    1325.8
+ HistGradientBoosting 0.9949 ± 0.0015 0.9931 ± 0.0021 0.9998 ± 0.0004   0.307             1.60    1124.4
+              XGBoost 0.9943 ± 0.0011 0.9923 ± 0.0016 0.9996 ± 0.0005   0.157             0.82     418.0
+         DecisionTree 0.9934 ± 0.0018 0.9909 ± 0.0025 1.0000 ± 0.0000   0.013             0.38      12.8
+           ExtraTrees 0.9926 ± 0.0027 0.9903 ± 0.0035 0.9979 ± 0.0011   0.208             6.68   46871.5
+            SVC (RBF) 0.9865 ± 0.0020 0.9822 ± 0.0026 0.9967 ± 0.0012   0.099             7.81      76.9
+          MLP (64,32) 0.9857 ± 0.0035 0.9810 ± 0.0042 0.9973 ± 0.0025   0.505             0.65      72.4
+   LogisticRegression 0.9838 ± 0.0019 0.9789 ± 0.0025 0.9958 ± 0.0017   0.016             0.39       1.5
+           KNeighbors 0.9772 ± 0.0044 0.9723 ± 0.0049 0.9902 ± 0.0060   0.005             3.85     692.4
+   Dummy (stratified) 0.3134 ± 0.0083 0.2550 ± 0.0099 0.5473 ± 0.0060   0.000             0.39       0.5
+Dummy (most_frequent) 0.4545 ± 0.0000 0.1562 ± 0.0000 0.0000 ± 0.0000   0.001             0.32       0.5
+
+Saved raw numbers to results/tables/quick_check_cv.csv
+Note: RF, ExtraTrees, XGBoost and LightGBM use all CPU cores (n_jobs=-1); the other models run on one.
+Total runtime: 15.4 s

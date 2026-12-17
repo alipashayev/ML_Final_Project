@@ -1,0 +1,14 @@
+# Raw data is not redistributed (public repo) - download from Kaggle into data/raw/
+data/raw/
+# Virtual environment
+venv/
+.venv/
+# Python cache
+__pycache__/
+*.pyc
+# Serialized models
+*.joblib
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out

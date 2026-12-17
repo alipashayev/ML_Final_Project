@@ -1,0 +1,7 @@
+item,value
+rows,11000
+columns,8
+missing_values,0
+duplicate_rows,0
+duplicate_feature_rows,0
+min_unique_values_per_feature,11000

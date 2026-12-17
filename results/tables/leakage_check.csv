@@ -1,0 +1,11 @@
+check,value
+non_numeric_columns,0
+majority_rate,0.454545
+single_feature_tree_acc::Voltage (V),0.765727
+single_feature_tree_acc::Current (A),0.519455
+single_feature_tree_acc::Motor Speed (RPM),0.478273
+single_feature_tree_acc::Temperature (°C),0.592091
+single_feature_tree_acc::Vibration (g),0.672
+single_feature_tree_acc::Ambient Temp (°C),0.451545
+single_feature_tree_acc::Humidity (%),0.452545
+single_feature_tree_acc::<row index>,0.453818

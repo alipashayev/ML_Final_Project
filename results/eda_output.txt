@@ -1,0 +1,154 @@
+
+==============================================================================
+1. Basic structure
+==============================================================================
+Shape: 11000 rows x 8 columns
+
+Columns and dtypes:
+  'Voltage (V)'                  float64
+  'Current (A)'                  float64
+  'Motor Speed (RPM)'            float64
+  'Temperature (°C)'             float64
+  'Vibration (g)'                float64
+  'Ambient Temp (°C)'            float64
+  'Humidity (%)'                 float64
+  'Fault Label'                  int64
+
+Missing values per column:
+Voltage (V)          0
+Current (A)          0
+Motor Speed (RPM)    0
+Temperature (°C)     0
+Vibration (g)        0
+Ambient Temp (°C)    0
+Humidity (%)         0
+Fault Label          0
+
+Duplicate rows (all columns): 0
+Duplicate rows (features only, ignoring label): 0
+
+Descriptive statistics:
+                       count   mean    std    min    25%    50%    75%    max
+Voltage (V)       11000.0000 0.7286 0.2244 0.0000 0.6129 0.7976 0.8915 1.0000
+Current (A)       11000.0000 0.4317 0.2452 0.0000 0.2370 0.3962 0.6041 1.0000
+Motor Speed (RPM) 11000.0000 0.4430 0.2561 0.0000 0.2291 0.4132 0.6406 1.0000
+Temperature (°C)  11000.0000 0.3802 0.2299 0.0000 0.1971 0.3702 0.5205 1.0000
+Vibration (g)     11000.0000 0.2815 0.2405 0.0000 0.1099 0.2178 0.3457 1.0000
+Ambient Temp (°C) 11000.0000 0.4953 0.2860 0.0000 0.2496 0.4909 0.7437 1.0000
+Humidity (%)      11000.0000 0.5004 0.2902 0.0000 0.2467 0.5040 0.7499 1.0000
+Fault Label       11000.0000 1.0909 1.1643 0.0000 0.0000 1.0000 2.0000 3.0000
+
+==============================================================================
+2. Class counts
+==============================================================================
+  0 (Normal         ):  5000  (45.45%)
+  1 (Motor fault    ):  2000  (18.18%)
+  2 (Inverter fault ):  2000  (18.18%)
+  3 (Battery fault  ):  2000  (18.18%)
+
+==============================================================================
+3. Time-series / ordering check
+==============================================================================
+Columns whose name suggests time/index/id: none
+
+Lag-1 autocorrelation in file order (|r| ~ 0 means no temporal smoothness):
+  Voltage (V)            r = +0.0086
+  Current (A)            r = -0.0106
+  Motor Speed (RPM)      r = +0.0196
+  Temperature (°C)       r = +0.0043
+  Vibration (g)          r = -0.0103
+  Ambient Temp (°C)      r = -0.0218
+  Humidity (%)           r = +0.0052
+
+Label changes between consecutive rows: observed = 7623
+  under 1000 random shuffles: mean = 7637.7, std = 45.4, P(shuffle <= observed) = 0.367
+Spearman(row index, label) = +0.0126 (p = 0.187)
+
+Label proportions in 10 consecutive row blocks:
+col_0     0     1     2     3
+block                        
+0     0.461 0.174 0.171 0.195
+1     0.451 0.203 0.171 0.175
+2     0.460 0.180 0.200 0.160
+3     0.485 0.175 0.162 0.179
+4     0.459 0.177 0.175 0.188
+5     0.442 0.189 0.195 0.175
+6     0.462 0.174 0.169 0.195
+7     0.436 0.177 0.201 0.185
+8     0.445 0.165 0.189 0.201
+9     0.445 0.205 0.185 0.165
+
+==============================================================================
+4. Leakage check
+==============================================================================
+Non-numeric columns: none
+
+Single-feature depth-5 tree, 5-fold CV accuracy (majority-class rate = 0.4545):
+  Voltage (V)            acc = 0.7657
+  Current (A)            acc = 0.5195
+  Motor Speed (RPM)      acc = 0.4783
+  Temperature (°C)       acc = 0.5921
+  Vibration (g)          acc = 0.6720
+  Ambient Temp (°C)      acc = 0.4515
+  Humidity (%)           acc = 0.4525
+  <row index>            acc = 0.4538
+
+Number of unique values per column:
+Voltage (V)          11000
+Current (A)          11000
+Motor Speed (RPM)    11000
+Temperature (°C)     11000
+Vibration (g)        11000
+Ambient Temp (°C)    11000
+Humidity (%)         11000
+Fault Label              4
+
+==============================================================================
+5. Per-class statistics
+==============================================================================
+                   c0_mean  c0_std  c1_mean  c1_std  c2_mean  c2_std  c3_mean  c3_std
+Voltage (V)         0.8742  0.0725   0.8482  0.0582   0.6002  0.0569   0.3733  0.2172
+Current (A)         0.5482  0.2540   0.5030  0.1602   0.1680  0.0960   0.3330  0.1274
+Motor Speed (RPM)   0.5346  0.2715   0.2311  0.1361   0.4010  0.1922   0.4680  0.2300
+Temperature (°C)    0.2901  0.1645   0.3593  0.1643   0.2901  0.1658   0.7165  0.1634
+Vibration (g)       0.1850  0.1050   0.7233  0.1578   0.2270  0.1304   0.1354  0.0774
+Ambient Temp (°C)   0.4913  0.2846   0.4990  0.2903   0.4932  0.2835   0.5040  0.2879
+Humidity (%)        0.5007  0.2884   0.4919  0.2935   0.5076  0.2922   0.5007  0.2892
+
+==============================================================================
+6. ANOVA F-score, Kruskal-Wallis and mutual information with the label
+==============================================================================
+                    anova_F  anova_p  kruskal_p  mutual_info
+Voltage (V)       1.151e+04        0          0       0.8197
+Vibration (g)      1.18e+04        0          0       0.5722
+Current (A)            2042        0          0       0.4061
+Temperature (°C)       3498        0          0       0.3792
+Motor Speed (RPM)       855        0          0        0.211
+Ambient Temp (°C)     1.092   0.3512     0.3591      0.01262
+Humidity (%)         0.9763   0.4028     0.4115      0.01079
+
+Reference: MI of a random uniform noise column = 0.006834
+
+==============================================================================
+7. Marginal distribution shape (KS test vs. Uniform[0,1])
+==============================================================================
+  Voltage (V)            min=0.0000 max=1.0000 KS=0.3863 p=0
+  Current (A)            min=0.0000 max=1.0000 KS=0.1510 p=1.98e-219
+  Motor Speed (RPM)      min=0.0000 max=1.0000 KS=0.1122 p=4.22e-121
+  Temperature (°C)       min=0.0000 max=1.0000 KS=0.2677 p=0
+  Vibration (g)          min=0.0000 max=1.0000 KS=0.4181 p=0
+  Ambient Temp (°C)      min=0.0000 max=1.0000 KS=0.0110 p=0.14
+  Humidity (%)           min=0.0000 max=1.0000 KS=0.0067 p=0.702
+
+==============================================================================
+8. Largest absolute off-diagonal correlations
+==============================================================================
+(Label is nominal, so its Pearson r is only a rough indicator.)
+Voltage (V)        Fault Label        -0.8373
+Temperature (°C)   Fault Label        +0.5487
+Voltage (V)        Temperature (°C)   -0.4981
+Current (A)        Fault Label        -0.4792
+Voltage (V)        Current (A)        +0.3967
+Motor Speed (RPM)  Vibration (g)      -0.3517
+Voltage (V)        Vibration (g)      +0.2588
+Motor Speed (RPM)  Fault Label        -0.1347

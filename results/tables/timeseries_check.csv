@@ -1,0 +1,15 @@
+check,value
+lag1_autocorr::Voltage (V),0.00864434
+lag1_autocorr::Current (A),-0.010554
+lag1_autocorr::Motor Speed (RPM),0.019637
+lag1_autocorr::Temperature (°C),0.00427738
+lag1_autocorr::Vibration (g),-0.0103459
+lag1_autocorr::Ambient Temp (°C),-0.02181
+lag1_autocorr::Humidity (%),0.00516944
+time_like_columns,0
+label_changes_observed,7623
+label_changes_shuffled_mean,7637.66
+label_changes_shuffled_std,45.3545
+label_changes_p_shuffle_le_observed,0.367
+spearman_index_label_rho,0.012569
+spearman_index_label_p,0.187455
