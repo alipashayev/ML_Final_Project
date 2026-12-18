@@ -79,7 +79,7 @@ make -C report check    # verify that every number in the report matches the res
 
 ## Recorded presentation
 
-VIDEO_LINK_HERE
+[VIDEO_LINK_HERE](https://drive.google.com/file/d/1rgtbT9YTW75iejfG2TPXrFUej9WEyjI2/view?usp=sharing)
 
 ## AI use
 
