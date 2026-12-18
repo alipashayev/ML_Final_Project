@@ -16,7 +16,7 @@ The table between the markers is generated from `results/tables/*.csv` by `pytho
 | Random forest (tuned) | 0.9912 | 1.0000 | 0.0000 | 17,513 | 1,680.6 |
 | XGBoost | 0.9900 | 1.0000 | 0.0000 | 130 | 418.0 |
 | XGBoost (tuned) | 0.9906 | 1.0000 | 0.0000 | 114 | 183.7 |
-| Logistic regression | 0.9749 | 0.9975 | 0.0030 | 172 | 1.7 |
+| Logistic regression | 0.9749 | 0.9975 | 0.0030 | 172 | 1.7 | 
 
 Final model exported to C (`results/final_model_tree.c`, gcc -O2, hot loop): 1.18 ns per prediction; generated pure Python: 0.104 µs per call. Both give the same predictions as scikit-learn on all 2,200 test rows.
 <!-- RESULTS_TABLE_END -->
